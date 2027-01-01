@@ -7,7 +7,7 @@
 ***Fixed***:
 
 * The share panel on the dashboard now shows the bytes passed to Standard Indexing (route `pass`) as a percent of bytes read.
-* Removed the `log10x.bytes.encoded.count` metric and its dashboard panel. Compaction does not apply to Datadog, so the metric carried no data.
+* Removed the `log10x.bytes.encoded.count` metric and its dashboard panel.
 
 ***Changed***:
 
