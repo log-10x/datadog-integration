@@ -6,7 +6,7 @@ See what each log pattern sends to Datadog, in events and bytes, and where it we
 
 This Datadog Agent check reads the Prometheus metrics of the [10x Engine](https://www.log10x.com), which runs in front of Datadog. It includes a dashboard that compares what the engine read with what it forwarded and ranks patterns by bytes.
 
-Every counter can be split by pattern, service, severity, route and Kubernetes container. The route is the `routestate` tag.
+Every counter can be split by pattern, service, severity, route and Kubernetes container. The route is the `routestate` tag, sent when the rate receiver runs.
 
 The 10x Engine runs inside the operator's network. No log data reaches log10x. The Datadog
 Agent scrapes the Prometheus endpoint on the engine, and on the Retriever where one is
@@ -46,14 +46,15 @@ The dashboard import is described at
 ### Configuration
 
 1. In the engine's app configuration file, under **Select Metric Outputs**, uncomment
-   `- run/output/metric/prometheus/scrape`, then restart the pipeline. The engine prints
-   `Publishing TenXSummary metrics to Prometheus` and the port, `9100` by default.
-2. Create `conf.d/log10x.d/conf.yaml` from the packaged `conf.yaml.example`. Set
+   `- run/output/metric/prometheus/scrape`.
+2. Restart the pipeline. The engine prints `Publishing TenXSummary metrics to Prometheus`
+   and the port, `9100` by default.
+3. Create `conf.d/log10x.d/conf.yaml` from the packaged `conf.yaml.example`. Set
    `openmetrics_endpoint` to the engine's address, for example
    `http://localhost:9100/metrics`.
-3. Restart the Agent.
+4. Restart the Agent.
 
-On Kubernetes, replace step 2 with
+On Kubernetes, replace step 3 with
 [Autodiscovery](https://docs.datadoghq.com/containers/kubernetes/integrations/#configuration)
 annotations on the engine's pod.
 
